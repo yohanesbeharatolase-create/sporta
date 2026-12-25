@@ -1,0 +1,1 @@
+<x-galat kode="404" judul="Tidak ditemukan">{{ $exception->getMessage() && in_array(404, [403, 404]) && ! str_contains($exception->getMessage(), 'App\\') && ! str_contains($exception->getMessage(), 'action') && ! str_contains($exception->getMessage(), 'route') ? $exception->getMessage() : 'Surat atau halaman yang Anda cari tidak ada atau sudah dihapus.' }}</x-galat>

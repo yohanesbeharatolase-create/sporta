@@ -1,0 +1,1 @@
+<x-galat kode="503" judul="Sedang dalam pemeliharaan">{{ $exception->getMessage() && in_array(503, [403, 404]) && ! str_contains($exception->getMessage(), 'App\\') && ! str_contains($exception->getMessage(), 'action') && ! str_contains($exception->getMessage(), 'route') ? $exception->getMessage() : 'SPORTA sedang diperbarui. Silakan coba beberapa saat lagi.' }}</x-galat>

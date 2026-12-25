@@ -1,0 +1,1 @@
+<x-galat kode="419" judul="Sesi berakhir">{{ $exception->getMessage() && in_array(419, [403, 404]) && ! str_contains($exception->getMessage(), 'App\\') && ! str_contains($exception->getMessage(), 'action') && ! str_contains($exception->getMessage(), 'route') ? $exception->getMessage() : 'Halaman terlalu lama terbuka. Silakan kembali, lalu masuk lagi.' }}</x-galat>

@@ -1,0 +1,34 @@
+/.phpunit.cache
+/node_modules
+
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.fleet
+/.idea
+/.vscode
+
+# Data SPORTA: scan surat, foto/logo unggahan, dan backup tidak masuk git
+/storage/app/scan
+/storage/app/aset
+/storage/app/livewire-tmp
+/storage/app/sementara
+/storage/app/baca
+/tessdata
+/storage/backup
+/logo-medan.*
+/logo-dispora.*
+/gedung-dispora.*
+
+# Foto milik pihak lain, tidak dipakai lagi
+/latar-login.*

@@ -1,0 +1,1 @@
+<x-galat kode="403" judul="Akses ditolak">{{ $exception->getMessage() && in_array(403, [403, 404]) && ! str_contains($exception->getMessage(), 'App\\') && ! str_contains($exception->getMessage(), 'action') && ! str_contains($exception->getMessage(), 'route') ? $exception->getMessage() : 'Halaman ini hanya untuk petugas yang berwenang.' }}</x-galat>

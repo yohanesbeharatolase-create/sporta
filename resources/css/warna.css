@@ -1,0 +1,46 @@
+/* SEMUA WARNA SPORTA ADA DI FILE INI.
+   Kecuali warna tembus pandang untuk tampilan kaca: ada di bagian .aplikasi pada app.css.
+   Setelah mengubahnya, jalankan: npm run build */
+@theme static {
+    /* Warna lambang Kota Medan */
+    --color-hijau-logo: #00923f;
+    --color-hijau-tombol: #007a35;
+    --color-hijau-tekan: #00642b;
+    --color-hijau-tua: #064e2a;
+    --color-hijau-muda: #e3f4ea;
+    --color-emas: #f8c300;
+    --color-emas-tua: #8a6d00;
+    --color-kuning-terang: #fff500;
+    --color-merah: #da251d;
+    --color-merah-tekan: #b51c15;
+    --color-merah-muda: #fde8e7;
+    --color-tinta: #1f1a17;
+    --color-putih: #ffffff;
+
+    /* Netral, sedikit condong ke hijau */
+    --color-latar: #f4f8f5;
+    --color-garis: #dce6df;
+    --color-garis-isian: #708a7c;
+    --color-redup: #55635a;
+
+    /* Badge: latar lembut, teks lebih gelap */
+    --color-abu-lembut: #e9edea;
+    --color-abu-teks: #465049;
+    --color-kuning-lembut: #fdf0bf;
+    --color-kuning-teks: #6b4e00;
+    --color-merah-lembut: #fde0de;
+    --color-merah-teks: #a01a14;
+    --color-ungu-lembut: #e7dcfa;
+    --color-ungu-teks: #54269a;
+    --color-biru-lembut: #dcebfb;
+    --color-biru-teks: #164f8c;
+    --color-hijau-teks: #0a5a2e;
+    --color-lila-lembut: #f0e9f9;
+    --color-lila-teks: #6a4b93;
+
+    /* Grafik donat sifat surat */
+    --color-grafik-biasa: #75847b;
+    --color-grafik-penting: #b88a00;
+    --color-grafik-segera: #da251d;
+    --color-grafik-rahasia: #7b4bc4;
+}

@@ -1,0 +1,40 @@
+/* Halaman Masuk dan Daftar. Kepala, tombol, dan gelombangnya sama dengan halaman depan (depan.css). */
+@import './depan.css';
+:root { --foto: url('../img/lapangan.jpg'); }
+/* @apply di sini wajib ada: tanpa itu Tailwind tidak mengolah warna.css untuk halaman ini. */
+body { @apply flex; flex-direction: column; min-height: 100svh; background: var(--color-hijau-tua) var(--foto) 50% 72% / cover fixed; }
+.kembali { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; margin-left: auto; font-size: 14px; color: var(--color-redup); }
+.kembali:hover { color: var(--color-hijau-tekan); } .kembali svg { width: 16px; height: 16px; }
+.panggung { flex: 1; display: grid; place-items: center; padding: 24px 20px; }
+.kartu { width: min(600px, 100%); padding: 36px 48px 44px; border-radius: 20px; background: #fff; box-shadow: 0 16px 40px rgb(31 26 23 / .18); }
+h1 { font-size: 32px; letter-spacing: -.02em; }
+.ket { margin-top: 4px; font-size: 16px; color: var(--color-redup); }
+.tab { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 24px 0 16px; padding: 4px; border-radius: 12px; background: var(--color-abu-lembut); font-size: 16px; font-weight: 500; text-align: center; }
+.tab a { padding: 8px; border-radius: 8px; color: var(--color-redup); transition: color var(--cepat); }
+.tab a:hover { color: var(--color-tinta); }
+.tab a[aria-current] { background: #fff; color: var(--color-hijau-tekan); box-shadow: 0 1px 2px rgb(31 26 23 / .12); }
+/* Daftar: dua kolom, supaya kartunya lebar dan tidak perlu digulir. */
+.dua { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+label { display: block; margin: 16px 0 6px; font-size: 16px; font-weight: 500; }
+.isian { position: relative; }
+input { width: 100%; height: 52px; padding: 0 16px; border: 1px solid var(--color-garis-isian); border-radius: 12px; background: #fff; font-size: 17px; }
+.isian:has(.lihat) input { padding-right: 76px; }
+input:focus { outline: 2px solid var(--color-hijau-tombol); outline-offset: 0; border-color: var(--color-hijau-tombol); border-radius: 12px; }
+input[aria-invalid='true'] { border-color: var(--color-merah-teks); }
+input:-webkit-autofill { -webkit-box-shadow: 0 0 0 99px #fff inset; -webkit-text-fill-color: var(--color-tinta); }
+.lihat { position: absolute; right: 6px; top: 6px; height: 40px; padding: 0 12px; border-radius: 6px; font-size: 15px; font-weight: 500; color: var(--color-hijau-tekan); }
+.lihat:hover { background: var(--color-hijau-muda); }
+.kirim { width: 100%; min-height: 52px; margin-top: 28px; border-radius: 12px; font-size: 17px; }
+.kirim:disabled { opacity: .7; cursor: progress; }
+.pesan, .galat { font-size: 15px; line-height: 1.45; color: var(--color-merah-teks); }
+.pesan:empty { display: none; } .galat { margin-top: 4px; }
+.pesan.info { color: var(--color-redup); }
+.goyang { animation: goyang .38s; }
+@keyframes goyang { 25% { transform: translateX(-8px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-4px); } }
+.datang .kartu { animation: naik .5s .4s var(--lekuk) backwards; }
+@keyframes naik { from { opacity: 0; transform: translateY(16px); } }
+@media (min-width: 1200px) { .kembali { font-size: 16px; } .kembali svg { width: 18px; height: 18px; } }
+@media (max-width: 599px) { .kartu { padding: 24px 20px 28px; } .panggung { padding: 20px 16px; } h1 { font-size: 26px; } .tab { margin: 16px 0 12px; } .dua { grid-template-columns: 1fr; } label { margin-top: 12px; } }
+/* Jendela browser yang pendek */
+@media (min-width: 600px) and (max-height: 680px) { .panggung { padding-block: 16px; } .kartu { padding-block: 24px 28px; } h1 { font-size: 28px; } .tab { margin: 16px 0 12px; } label { margin-top: 12px; } .kirim { margin-top: 20px; } }
+@media (max-width: 420px) { .merek .garis { display: none; } }

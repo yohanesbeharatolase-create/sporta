@@ -1,0 +1,49 @@
+/* Dasar yang dipakai bersama oleh halaman depan (beranda.css) dan Masuk/Daftar (login.css). */
+@import './warna.css';
+@font-face { font-family: 'Plus Jakarta Sans'; font-weight: 200 800; font-display: swap; src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2'); }
+:root { --lekuk: cubic-bezier(.22, .8, .25, 1); --cepat: 160ms; --sedang: 320ms; --tinggi-kepala: 64px; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 15px/1.6 'Plus Jakarta Sans', 'Segoe UI', sans-serif; color: var(--color-tinta); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
+ul, ol { list-style: none; padding: 0; }
+h1, h2, h3 { font-weight: 600; line-height: 1.2; text-wrap: balance; }
+b { font-weight: 600; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--color-hijau-tombol); outline-offset: 2px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wadah { width: min(1160px, 100% - 48px); margin-inline: auto; }
+
+.tbl { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px; border: 1px solid transparent; border-radius: 10px; font-weight: 500; white-space: nowrap; transition: background-color var(--cepat), border-color var(--cepat), color var(--cepat), scale var(--cepat); }
+.tbl:active { scale: .98; }
+.tbl:focus-visible { border-radius: 10px; }
+.tbl.kecil { min-height: 36px; padding: 4px 16px; font-size: 14px; }
+.tbl-utama { background: var(--color-hijau-tombol); color: #fff; }
+.tbl-utama:hover { background: var(--color-hijau-tua); }
+.tbl-garis { border-color: var(--color-garis-isian); }
+.tbl-garis:hover { border-color: var(--color-hijau-tombol); background: var(--color-hijau-muda); color: var(--color-hijau-tekan); }
+
+.kepala { position: sticky; top: 0; z-index: 30; background: #fff; box-shadow: 0 1px 0 var(--color-garis); }
+.kepala-isi { display: flex; align-items: center; gap: 24px; height: var(--tinggi-kepala); }
+.merek { display: inline-flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 600; white-space: nowrap; }
+.merek-ikon { width: 32px; height: 32px; }
+.instansi { display: flex; align-items: center; gap: 12px; } .instansi img { height: 32px; width: auto; max-width: 72px; object-fit: contain; }
+.garis { width: 1px; height: 24px; background: var(--color-garis); }
+
+/* Gelombang penghubung: naik di halaman yang ditinggalkan (gelombang.js), terangkat di halaman yang dituju. */
+.gelombang { position: fixed; inset: 0; z-index: 50; width: 100%; height: 100%; }
+.datang body::after { content: ''; position: fixed; inset: -2vh 0; z-index: 50; background: var(--color-hijau-logo); border-bottom: 6vh solid var(--color-emas); pointer-events: none; animation: angkat .8s .08s cubic-bezier(.6, 0, .2, 1) forwards; }
+@keyframes angkat { 40% { border-radius: 0 0 50% 50% / 0 0 16vh 16vh; } to { transform: translateY(-112%); border-radius: 0 0 50% 50% / 0 0 4vh 4vh; visibility: hidden; } }
+/* Laptop dan layar lebar (patokannya 1536 x 750, laptop 1920 x 1080 dengan skala Windows 125%). */
+@media (min-width: 1200px) {
+    :root { --tinggi-kepala: 72px; }
+    body { font-size: 17px; }
+    .wadah { width: min(1344px, 100% - 96px); }
+    .tbl { min-height: 52px; padding: 8px 28px; border-radius: 12px; }
+    .tbl.kecil { min-height: 44px; padding: 4px 22px; font-size: 16px; }
+    .merek { font-size: 20px; } .merek-ikon { width: 38px; height: 38px; } .instansi img { height: 38px; max-width: 88px; }
+}
+@media (max-width: 767px) { .wadah { width: calc(100% - 40px); } .kepala-isi { gap: 16px; } .merek { gap: 8px; } .instansi { gap: 8px; } .instansi img { height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, *::backdrop { animation: none !important; transition: none !important; } .datang body::after { display: none; } }
