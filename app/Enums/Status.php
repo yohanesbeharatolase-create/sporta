@@ -36,7 +36,7 @@ enum Status: string
         return $this === self::Diterima || $this === self::Arsip;
     }
 
-    /** Perpindahan yang sah (bagian 3 pada PROMPT-SPORTA.md). */
+    /** Perpindahan yang sah. */
     public function bolehKe(self $tujuan): bool
     {
         return in_array($tujuan, match ($this) {
